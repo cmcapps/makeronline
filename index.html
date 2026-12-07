@@ -12,10 +12,18 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Makeronline">
 <script>
-// Abre la app directamente, sin pantalla de inicio.
-// Para volver a añadir el icono a la pantalla de inicio: abre esta página con ?instalar
+// Abierta desde el marcador o el icono (URL con ?app, o app instalada) → salta directa a la app.
+// Abierta sin ?app → se queda aquí para poder guardarla en marcadores o en la pantalla de inicio
+// con su propio icono; la URL se cambia a ?app para que lo que se guarde ya abra la app directamente.
 var APP_URL = 'https://script.google.com/macros/s/AKfycbyLFBvTgM9jckOB8klGO0aicazNjc-Wpaqj3FxveUREjQC6fTOrW298CV2nQxq6jnFHQg/exec';
-if (location.search.indexOf('instalar') === -1) location.replace(APP_URL);
+var abrirApp = new URLSearchParams(location.search).has('app') ||
+  window.navigator.standalone === true ||
+  (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+if (abrirApp) {
+  location.replace(APP_URL);
+} else {
+  history.replaceState(null, '', location.pathname + '?app');
+}
 </script>
 <style>
 body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0d2a52;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#fff;text-align:center;padding:20px;box-sizing:border-box}
@@ -26,7 +34,7 @@ p{opacity:.85;line-height:1.45;max-width:320px;margin:16px auto 0}
 <body>
 <main>
   <a href="https://script.google.com/macros/s/AKfycbyLFBvTgM9jckOB8klGO0aicazNjc-Wpaqj3FxveUREjQC6fTOrW298CV2nQxq6jnFHQg/exec">Abrir Cupones Makeronline</a>
-  <p>Para tenerla con su icono: en el iPhone pulsa Compartir → «Añadir a pantalla de inicio»; en Android, menú ⋮ → «Añadir a pantalla de inicio».</p>
+  <p>Guarda ahora esta página en marcadores (⭐ o Ctrl/Cmd+D) o en la pantalla de inicio (iPhone: Compartir → «Añadir a pantalla de inicio»; Android: menú ⋮ → «Añadir a pantalla de inicio»). Se guardará con su icono y, al abrirla desde ahí, irá directa a la app.</p>
 </main>
 </body>
 </html>
